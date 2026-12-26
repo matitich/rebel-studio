@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090B0C">
+
+  <title>Rebel Studio — Productora Audiovisual · Los Álamos, Biobío</title>
+  <meta name="description" content="Rebel Studio: productora audiovisual en Los Álamos, Región del Biobío, Chile. Cobertura de eventos, documentales, fotografía de matrimonios, retratos y talleres. Viajamos a donde nos necesites.">
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:title" content="Rebel Studio — Productora Audiovisual">
+  <meta property="og:description" content="Eventos, documentales, matrimonios, retratos y educación audiovisual desde Los Álamos hacia todo Chile.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:url" content="[RELLENAR: https://tudominio.cl/]">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/og-image.jpg">
+
+  <!-- Favicons vectoriales y PNG -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/favicon-192.png">
+
+  <!-- Única solicitud externa: Google Fonts (Instrument Serif + DM Sans variable) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Datos estructurados JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Rebel Studio",
+    "telephone": "+56961817065",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Los Álamos",
+      "addressRegion": "Biobío",
+      "addressCountry": "CL"
+    },
+    "areaServed": "Chile",
+    "sameAs": [
+      "https://www.instagram.com/rebel.studiochile/"
+    ]
+  }
+  </script>
+
+  <style>
+    /* ========== TOKENS Y VARIABLES DE COREOGRAFÍA ========== */
+    :root {
+      --paper: #F5F5F2;
+      --paper-tint: #E9E8E4;
+      --paper-deep: #DEDFDB;
+      --ink: #090B0C;
+      --sage: #B8C0BC;
+      --clay: #C9C3B9;
+      --ice: #B9E5F3;
+
+      --line: rgba(9, 11, 12, 0.14);
+      --line-soft: rgba(9, 11, 12, 0.07);
+      --line-dark: rgba(245, 245, 242, 0.16);
+      --line-dark-soft: rgba(245, 245, 242, 0.08);
+      /* Muted con contraste WCAG AA (>= 4.5:1) sobre papel #F5F5F2 */
+      --muted: rgba(9, 11, 12, 0.64);
+      --muted-dark: rgba(245, 245, 242, 0.68);
+
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --wrap: min(91.5vw, 1360px);
+
+      /* Variables escritas por el único scroll handler rAF */
+      --hero-y: 0px;
+      --hero-scale: 1;
+      --hero-alpha: 1;
+      --hero-vig: 0.24;
+      --rail-p: 0;
+      --rail-max: 0px;
+      --plate-y: -3%;
+      --plate-scale: 1.06;
+    }
+
+    @media (max-width: 900px) {
+      :root { --wrap: 89vw; }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--ink);
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: clamp(16px, 1.05vw, 17px);
+      line-height: 1.62;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    :focus-visible {
+      outline: 1px solid var(--ice);
+      outline-offset: 4px;
+    }
+
+    /* Saltar al contenido */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 4000;
+      padding: 12px 18px;
+      background: var(--ice);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .wrap {
+      width: var(--wrap);
+      margin-inline: auto;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      line-height: 1.4;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .serif {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 0.94;
+    }
+
+    .ice { color: var(--ice); }
+    .italic { font-style: italic; }
+    .muted { color: var(--muted); }
+    .muted-dark { color: var(--muted-dark); }
+
+    /* ========== ANIMACIONES POR ÁTOMO (PALABRAS + DATA-REV) ========== */
+    .w-clip {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .w-in {
+      display: inline-block;
+      transform: translateY(0.38em);
+      opacity: 0;
+      transition: transform 0.85s var(--ease), opacity 0.72s var(--ease);
+      transition-delay: var(--wd, 0ms);
+    }
+    .is-in .w-in {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    [data-rev] {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.78s var(--ease), transform 0.85s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+    [data-rev].is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== NAV FIJA EN MIX-BLEND-MODE: DIFFERENCE ========== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1200;
+      color: #FFFFFF;
+      mix-blend-mode: difference;
+      padding: calc(18px + env(safe-area-inset-top)) 0 18px;
+      pointer-events: none;
+    }
+    .nav-inner {
+      width: var(--wrap);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      pointer-events: auto;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .nav-brand img {
+      height: 30px;
+      width: auto;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-link {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s var(--ease);
+    }
+    .nav-link:hover, .nav-link:focus-visible {
+      border-bottom-color: #FFFFFF;
+    }
+    .nav-toggle {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: flex-end;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: inline-flex; }
+    }
+
+    /* Cajón móvil sólido (sin blend-mode para legibilidad perfecta) */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(24px + env(safe-area-inset-top)) 5.5vw calc(32px + env(safe-area-inset-bottom));
+      transform: translateY(-100%);
+      transition: transform 0.65s var(--ease);
+      pointer-events: none;
+    }
+    .drawer.open {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-top img { height: 34px; width: auto; }
+    .drawer-close { min-height: 44px; min-width: 44px; }
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line-dark);
+    }
+    .drawer-links a {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 9vw, 3.2rem);
+      line-height: 1.1;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .drawer-meta {
+      color: var(--muted-dark);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ========== ETAPAS FIJADAS (PINNED STAGES) ========== */
+    .stage {
+      position: relative;
+      width: 100%;
+    }
+    .stage-pin {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 540px;
+      width: 100%;
+      overflow: hidden;
+    }
+    @supports not (height: 100svh) {
+      .stage-pin { height: 100vh; }
+    }
+
+    /* ========== STAGE 1: HERO (280svh) ========== */
+    .stage-hero {
+      height: 280svh;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .hero-canvas, .plate-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 50%, rgba(9, 11, 12, 0) 24%, rgba(9, 11, 12, 0.96) 100%);
+      opacity: var(--hero-vig);
+    }
+    .hero-frame {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: var(--wrap);
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(96px + env(safe-area-inset-top)) 0 calc(32px + env(safe-area-inset-bottom));
+      transform: translate3d(0, var(--hero-y), 0) scale(var(--hero-scale));
+      opacity: var(--hero-alpha);
+      transform-origin: 50% 48%;
+      will-change: transform, opacity;
+    }
+    .hero-strap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted-dark);
+      border-top: 1px solid var(--line-dark);
+      padding-top: 14px;
+    }
+    .hero-center {
+      text-align: center;
+      margin-block: auto;
+    }
+    .hero-wordmark {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 0.9;
+      white-space: nowrap;
+      font-size: min(clamp(3.4rem, 20vw, 14rem), calc(92vw / (var(--chars, 12) * 0.46)));
+      color: var(--paper);
+    }
+    .hero-wordmark em {
+      font-style: italic;
+      color: var(--ice);
+    }
+    .hero-lede {
+      max-width: 52ch;
+      margin: 22px auto 30px;
+      color: var(--muted-dark);
+      font-size: clamp(16px, 1.15vw, 18px);
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    /* ÚNICO botón en color hielo (#B9E5F3) en todo el sitio */
+    .btn-ice {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 28px;
+      background: var(--ice);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+    .btn-ice:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-rule {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 4px;
+      color: var(--paper);
+      border-bottom: 1px solid var(--line-dark);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: border-color 0.3s var(--ease);
+    }
+    .btn-rule:hover { border-bottom-color: var(--ice); }
+
+    .hero-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted-dark);
+      border-top: 1px solid var(--line-dark-soft);
+      padding-top: 14px;
+    }
+
+    /* ========== STAGE 2: RIEL HORIZONTAL (340svh) ========== */
+    .stage-rail {
+      height: 340svh;
+      background: var(--paper-tint);
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+    }
+    .rail-head {
+      position: absolute;
+      top: calc(82px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: var(--wrap);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      z-index: 3;
+    }
+    .rail-head h2 {
+      font-size: clamp(2rem, 4.4vw, 3.6rem);
+    }
+    .rail-count {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .rail-viewport {
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: clamp(32px, 7vh, 72px);
+    }
+    .rail-track {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: clamp(20px, 2.8vw, 40px);
+      padding-inline: calc((100vw - var(--wrap)) / 2);
+      transform: translate3d(calc(-1 * var(--rail-p) * var(--rail-max)), 0, 0);
+      will-change: transform;
+    }
+    .cat-item {
+      flex: 0 0 clamp(240px, 27vw, 340px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .cat-plate {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .cat-plate canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .cat-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .cat-name {
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 2.1vw, 1.95rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .cat-tag { color: var(--muted); }
+    .cat-note {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .cat-cta {
+      margin-top: 4px;
+      align-self: flex-start;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--line);
+      transition: border-color 0.3s var(--ease);
+    }
+    .cat-cta:hover { border-bottom-color: var(--ink); }
+
+    /* ========== STAGE 3: PROCESO CON DIAGRAMA REDIBUJADO (380svh) ========== */
+    .stage-process {
+      height: 380svh;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .process-grid {
+      height: 100%;
+      width: var(--wrap);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+      padding: calc(88px + env(safe-area-inset-top)) 0 calc(32px + env(safe-area-inset-bottom));
+    }
+    .process-title {
+      font-size: clamp(2rem, 4.4vw, 3.8rem);
+      margin-bottom: clamp(20px, 3.4vh, 38px);
+    }
+    .process-steps {
+      border-top: 1px solid var(--line-dark);
+    }
+    .p-step {
+      padding: clamp(12px, 2vh, 20px) 0 clamp(12px, 2vh, 20px) 18px;
+      border-bottom: 1px solid var(--line-dark);
+      border-left: 2px solid transparent;
+      opacity: 0.3;
+      transition: opacity 0.55s var(--ease), border-color 0.55s var(--ease);
+    }
+    .p-step.is-lit {
+      opacity: 1;
+      border-left-color: var(--ice);
+    }
+    .p-step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .p-step-title {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
+      letter-spacing: -0.025em;
+    }
+    .p-step-desc {
+      margin-top: 4px;
+      font-size: 14.5px;
+      color: var(--muted-dark);
+      max-width: 48ch;
+    }
+    .process-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .diagram-box {
+      width: min(100%, 420px);
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--line-dark);
+      position: relative;
+      background: #0D1012;
+    }
+    .diagram-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .diagram-footer {
+      width: min(100%, 420px);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid var(--line-dark);
+      padding-top: 12px;
+    }
+    .diagram-index {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5.2vw, 4.5rem);
+      line-height: 0.85;
+      color: var(--ice);
+    }
+    @media (max-width: 860px) {
+      .process-grid {
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 20px;
+      }
+      .process-visual {
+        order: -1;
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .diagram-box { width: min(44vw, 190px); }
+      .diagram-footer {
+        width: auto;
+        flex-direction: column;
+        align-items: flex-end;
+        border-top: 0;
+        padding-top: 0;
+      }
+      .p-step-desc { font-size: 13.5px; }
+    }
+
+    /* ========== STAGE 4: PLACA PARALLAX (280svh) ========== */
+    .stage-plate {
+      height: 280svh;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .plate-canvas {
+      transform: translate3d(0, var(--plate-y), 0) scale(var(--plate-scale));
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    .plate-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: var(--wrap);
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: calc(96px + env(safe-area-inset-top)) 0 clamp(44px, 8vh, 88px);
+    }
+    .plate-statement {
+      font-size: clamp(2.3rem, 6vw, 5.6rem);
+      max-width: 17ch;
+      margin: 14px 0 26px;
+    }
+    .plate-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .link-ink {
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 3px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      transition: opacity 0.3s var(--ease);
+    }
+    .link-ink:hover { opacity: 0.65; }
+
+    /* ========== BANDAS NORMALES ========== */
+    .band {
+      padding: clamp(68px, 10vw, 128px) 0;
+      border-top: 1px solid var(--line);
+    }
+    .band-tint { background: var(--paper-tint); }
+    .band-paper { background: var(--paper); }
+    .band-deep { background: var(--paper-deep); }
+
+    /* 3 columnas */
+    .stmt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: clamp(40px, 6vw, 68px);
+      flex-wrap: wrap;
+    }
+    .stmt-head h2 { font-size: clamp(2.1rem, 4.8vw, 3.8rem); }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(24px, 4vw, 52px);
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+    }
+    .col-block h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .col-block p { color: var(--muted); }
+    @media (max-width: 820px) {
+      .three-col { grid-template-columns: 1fr; }
+    }
+
+    /* Tabla de planes / condiciones con líneas finas */
+    .terms-table {
+      width: 100%;
+      border-top: 1px solid var(--line);
+    }
+    .term-row {
+      display: grid;
+      grid-template-columns: 1.1fr 2fr 0.9fr;
+      gap: 24px;
+      align-items: baseline;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.25s var(--ease);
+    }
+    .term-row:hover {
+      background: rgba(9, 11, 12, 0.025);
+    }
+    .term-name {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      letter-spacing: -0.02em;
+    }
+    .term-desc {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .term-val {
+      text-align: right;
+      color: var(--ink);
+    }
+    .term-val a {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+    }
+    .term-val a:hover { border-bottom-color: var(--ink); }
+    @media (max-width: 700px) {
+      .term-row { grid-template-columns: 1fr auto; gap: 14px; }
+      .term-desc { display: none; }
+    }
+
+    /* FAQ nativo <details> con + puro en CSS */
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+    .faq-list details {
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-list summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 22px 0;
+      cursor: pointer;
+      min-height: 60px;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+      letter-spacing: -0.02em;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+    }
+    .faq-plus::before,
+    .faq-plus::after {
+      content: '';
+      position: absolute;
+      background: var(--ink);
+      transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+    }
+    .faq-plus::before {
+      top: 7.5px; left: 0; width: 16px; height: 1px;
+    }
+    .faq-plus::after {
+      left: 7.5px; top: 0; width: 1px; height: 16px;
+    }
+    details[open] .faq-plus::after {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+    .faq-body {
+      padding: 0 0 24px;
+      max-width: 66ch;
+      color: var(--muted);
+    }
+
+    /* ========== CIERRE Y FOOTER OSCURO ========== */
+    .footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: clamp(72px, 10vw, 128px) 0 calc(32px + env(safe-area-inset-bottom));
+    }
+    .footer-cta {
+      border-bottom: 1px solid var(--line-dark);
+      padding-bottom: clamp(48px, 7vw, 80px);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .footer-cta h2 {
+      font-size: clamp(2.4rem, 6vw, 5.2rem);
+      max-width: 13ch;
+    }
+    .btn-paper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 32px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: opacity 0.3s var(--ease);
+    }
+    .btn-paper:hover { opacity: 0.85; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 36px;
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .footer-logo {
+      height: 58px;
+      width: auto;
+      margin-bottom: 16px;
+    }
+    .footer-note {
+      color: var(--muted-dark);
+      max-width: 40ch;
+      font-size: 15px;
+    }
+    .footer-col h3 {
+      color: var(--muted-dark);
+      margin-bottom: 14px;
+    }
+    .footer-col a, .footer-col p {
+      display: block;
+      padding: 5px 0;
+      font-size: 15px;
+      color: var(--paper);
+    }
+    .footer-col a:hover { color: var(--ice); }
+    @media (max-width: 780px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted-dark);
+    }
+
+    /* ========== BANNER DE COOKIES (Quiet luxury: 0 radio, sin sombra) ========== */
+    .cookie-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2500;
+      background: var(--ink);
+      color: var(--paper);
+      border-top: 1px solid var(--line-dark);
+      padding: 18px 0 calc(18px + env(safe-area-inset-bottom));
+      display: none;
+    }
+    .cookie-bar.show { display: block; }
+    .cookie-inner {
+      width: var(--wrap);
+      margin-inline: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cookie-text {
+      color: var(--muted-dark);
+      font-size: 14px;
+      max-width: 60ch;
+    }
+    .cookie-text a { color: var(--paper); border-bottom: 1px solid var(--line-dark); }
+    .cookie-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .cookie-btn {
+      min-height: 44px;
+      min-width: 112px;
+      padding: 0 20px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid var(--line-dark);
+    }
+    .cookie-btn.primary {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    /* ========== PREFERS-REDUCED-MOTION ========== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .stage, .stage-hero, .stage-rail, .stage-process, .stage-plate { height: auto !important; }
+      .stage-pin { position: static !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+      .hero-frame { transform: none !important; opacity: 1 !important; padding-block: 120px 64px; }
+      .hero-vignette { opacity: 0.25 !important; }
+      .rail-head { position: static; transform: none; margin: 0 auto 28px; padding-top: 64px; }
+      .rail-viewport { display: block; padding-bottom: 64px; }
+      .rail-track { transform: none !important; flex-wrap: wrap; justify-content: flex-start; }
+      .plate-canvas { transform: none !important; }
+      .p-step { opacity: 1 !important; border-left-color: var(--ice) !important; }
+      .w-in, [data-rev] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+  <!-- ========== NAV FIJA (mix-blend-mode: difference) ========== -->
+  <header class="nav" id="site-nav">
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-brand" data-rev style="--d:0ms" aria-label="Rebel Studio — Inicio">
+        <img src="assets/logo-nav.svg" width="768" height="288" alt="Rebel Studio" onerror="this.outerHTML='<span class=\'mono\'>REBEL STUDIO</span>'">
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios" class="nav-link" data-rev style="--d:50ms">Servicios</a>
+        <a href="#proceso" class="nav-link" data-rev style="--d:100ms">Proceso</a>
+        <a href="#planes" class="nav-link" data-rev style="--d:150ms">Planes</a>
+        <a href="#faq" class="nav-link" data-rev style="--d:200ms">FAQ</a>
+        <a href="#contacto" class="nav-link" data-rev style="--d:250ms">Contacto</a>
+      </nav>
+      <button type="button" class="nav-toggle" id="menu-open" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">Menú</button>
+    </div>
+  </header>
+
+  <!-- Cajón móvil -->
+  <aside class="drawer" id="mobile-drawer" aria-label="Menú móvil" aria-hidden="true">
+    <div class="drawer-top">
+      <img src="assets/logo-light.svg" width="768" height="288" alt="Rebel Studio">
+      <button type="button" class="mono drawer-close" id="menu-close">Cerrar</button>
+    </div>
+    <nav class="drawer-links" aria-label="Enlaces móviles">
+      <a href="#servicios"><span>Servicios</span><span class="mono">01</span></a>
+      <a href="#proceso"><span>Proceso</span><span class="mono">02</span></a>
+      <a href="#planes"><span>Planes &amp; Valores</span><span class="mono">03</span></a>
+      <a href="#faq"><span>Preguntas</span><span class="mono">04</span></a>
+      <a href="#contacto"><span>Contacto</span><span class="mono">05</span></a>
+    </nav>
+    <div class="drawer-meta mono">
+      <span>Los Álamos · Biobío</span>
+      <a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20gustar%C3%ADa%20cotizar%20un%20servicio%20audiovisual." target="_blank" rel="noopener noreferrer">+56 9 6181 7065</a>
+    </div>
+  </aside>
+
+  <main id="contenido">
+    <!-- ========== STAGE 1: HERO SERIF (280svh) ========== -->
+    <section class="stage stage-hero" id="inicio" data-stage="hero">
+      <div class="stage-pin">
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="hero-frame">
+          <div class="hero-strap mono">
+            <span data-rev style="--d:60ms">Productora Audiovisual</span>
+            <span data-rev style="--d:120ms">Photo · Video · Education</span>
+          </div>
+
+          <div class="hero-center">
+            <h1 class="hero-wordmark" id="hero-wordmark">Rebel <em>Studio</em></h1>
+            <p class="hero-lede" data-split>Cobertura de eventos, documentales, fotografía de matrimonios, sesiones de retrato y formación visual desde Los Álamos hacia todo Chile.</p>
+            <div class="hero-actions">
+              <a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20gustar%C3%ADa%20cotizar%20un%20servicio%20audiovisual." target="_blank" rel="noopener noreferrer" class="btn-ice" data-rev style="--d:180ms">Cotizar</a>
+              <a href="https://www.instagram.com/rebel.studiochile/" target="_blank" rel="noopener noreferrer" class="btn-rule" data-rev style="--d:240ms">Mira mi trabajo</a>
+            </div>
+          </div>
+
+          <div class="hero-foot mono">
+            <span data-rev style="--d:280ms">Los Álamos, Biobío · Chile</span>
+            <span data-rev style="--d:340ms">Desliza para recorrer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STAGE 2: RIEL HORIZONTAL (340svh) ========== -->
+    <section class="stage stage-rail" id="servicios" data-stage="rail">
+      <div class="stage-pin">
+        <div class="rail-head">
+          <h2 class="serif" data-split>Archivo de <em>disciplinas</em></h2>
+          <span class="mono rail-count" data-rev style="--d:90ms">01 — 05 · SERVICIOS</span>
+        </div>
+
+        <div class="rail-viewport">
+          <div class="rail-track" id="rail-track">
+            <article class="cat-item" data-rev style="--d:40ms">
+              <div class="cat-plate"><canvas class="plate-canvas-item" data-seed="0" aria-hidden="true"></canvas></div>
+              <div class="cat-meta" data-rev style="--d:90ms">
+                <h3 class="cat-name" data-rev style="--d:110ms">Matrimonios</h3>
+                <span class="mono cat-tag" data-rev style="--d:130ms">01 / FOTO</span>
+              </div>
+              <p class="cat-note" data-rev style="--d:150ms">Cobertura honesta de ceremonia y fiesta, con selección y entrega en galería online.</p>
+              <a class="mono cat-cta" data-rev style="--d:180ms" href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20interesa%20cotizar%20fotograf%C3%ADa%20de%20matrimonio." target="_blank" rel="noopener noreferrer">Cotizar matrimonio</a>
+            </article>
+
+            <article class="cat-item" data-rev style="--d:80ms">
+              <div class="cat-plate"><canvas class="plate-canvas-item" data-seed="1" aria-hidden="true"></canvas></div>
+              <div class="cat-meta" data-rev style="--d:130ms">
+                <h3 class="cat-name" data-rev style="--d:150ms">Eventos</h3>
+                <span class="mono cat-tag" data-rev style="--d:170ms">02 / COBERTURA</span>
+              </div>
+              <p class="cat-note" data-rev style="--d:190ms">Encuentros corporativos, culturales, deportivos y celebraciones con registro dinámico.</p>
+              <a class="mono cat-cta" data-rev style="--d:220ms" href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20interesa%20cotizar%20la%20cobertura%20de%20un%20evento." target="_blank" rel="noopener noreferrer">Cotizar evento</a>
+            </article>
+
+            <article class="cat-item" data-rev style="--d:120ms">
+              <div class="cat-plate"><canvas class="plate-canvas-item" data-seed="2" aria-hidden="true"></canvas></div>
+              <div class="cat-meta" data-rev style="--d:170ms">
+                <h3 class="cat-name" data-rev style="--d:190ms">Documentales</h3>
+                <span class="mono cat-tag" data-rev style="--d:210ms">03 / CINE</span>
+              </div>
+              <p class="cat-note" data-rev style="--d:230ms">Narrativa visual, entrevistas, dirección en terreno y montaje cinematográfico.</p>
+              <a class="mono cat-cta" data-rev style="--d:260ms" href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20interesa%20cotizar%20un%20proyecto%20documental." target="_blank" rel="noopener noreferrer">Cotizar documental</a>
+            </article>
+
+            <article class="cat-item" data-rev style="--d:160ms">
+              <div class="cat-plate"><canvas class="plate-canvas-item" data-seed="3" aria-hidden="true"></canvas></div>
+              <div class="cat-meta" data-rev style="--d:210ms">
+                <h3 class="cat-name" data-rev style="--d:230ms">Retratos</h3>
+                <span class="mono cat-tag" data-rev style="--d:250ms">04 / ESTUDIO</span>
+              </div>
+              <p class="cat-note" data-rev style="--d:270ms">Sesiones individuales, familiares, artísticas y profesionales pensadas con calma.</p>
+              <a class="mono cat-cta" data-rev style="--d:300ms" href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20quisiera%20agendar%20una%20sesi%C3%B3n%20de%20retrato." target="_blank" rel="noopener noreferrer">Cotizar retrato</a>
+            </article>
+
+            <article class="cat-item" data-rev style="--d:200ms">
+              <div class="cat-plate"><canvas class="plate-canvas-item" data-seed="4" aria-hidden="true"></canvas></div>
+              <div class="cat-meta" data-rev style="--d:250ms">
+                <h3 class="cat-name" data-rev style="--d:270ms">Educación</h3>
+                <span class="mono cat-tag" data-rev style="--d:290ms">05 / TALLERES</span>
+              </div>
+              <p class="cat-note" data-rev style="--d:310ms">Talleres y formación práctica en fotografía y video para distintos niveles.</p>
+              <a class="mono cat-cta" data-rev style="--d:340ms" href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20talleres%20de%20foto%20y%20video." target="_blank" rel="noopener noreferrer">Consultar talleres</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STAGE 3: PROCESO CON DIAGRAMA REDIBUJADO (380svh) ========== -->
+    <section class="stage stage-process" id="proceso" data-stage="process">
+      <div class="stage-pin">
+        <div class="process-grid">
+          <div>
+            <h2 class="serif process-title" data-split>Del primer encuentro <em class="italic ice">al cuadro final</em></h2>
+            <div class="process-steps" id="process-steps">
+              <div class="p-step is-lit" data-step="0">
+                <div class="p-step-head">
+                  <h3 class="p-step-title" data-rev style="--d:40ms">Escucha &amp; conversación</h3>
+                  <span class="mono">01</span>
+                </div>
+                <p class="p-step-desc" data-rev style="--d:80ms">Revisamos tu idea, referencias, locación y fechas sin compromiso antes de cotizar.</p>
+              </div>
+              <div class="p-step" data-step="1">
+                <div class="p-step-head">
+                  <h3 class="p-step-title" data-rev style="--d:100ms">Búsqueda &amp; propuesta</h3>
+                  <span class="mono">02</span>
+                </div>
+                <p class="p-step-desc" data-rev style="--d:140ms">Definimos el equipo técnico, el plan de cobertura y una propuesta económica a medida.</p>
+              </div>
+              <div class="p-step" data-step="2">
+                <div class="p-step-head">
+                  <h3 class="p-step-title" data-rev style="--d:160ms">Rodaje &amp; curaduría</h3>
+                  <span class="mono">03</span>
+                </div>
+                <p class="p-step-desc" data-rev style="--d:200ms">Registramos en terreno y seleccionamos cuadro por cuadro solo las tomas que aportan historia.</p>
+              </div>
+              <div class="p-step" data-step="3">
+                <div class="p-step-head">
+                  <h3 class="p-step-title" data-rev style="--d:220ms">Entrega definitiva</h3>
+                  <span class="mono">04</span>
+                </div>
+                <p class="p-step-desc" data-rev style="--d:260ms">Colorización, montaje final y entrega puntual en galería online o formatos acordados.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-visual">
+            <div class="diagram-box">
+              <canvas id="process-canvas" aria-label="Diagrama animado del proceso audiovisual"></canvas>
+            </div>
+            <div class="diagram-footer">
+              <span class="mono muted-dark" id="diagram-label">ESCUCHA</span>
+              <span class="diagram-index" id="diagram-index">01</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STAGE 4: PLACA PARALLAX (280svh) ========== -->
+    <section class="stage stage-plate" id="cobertura" data-stage="plate">
+      <div class="stage-pin">
+        <canvas class="plate-canvas" id="plate-canvas" aria-hidden="true"></canvas>
+        <div class="plate-content">
+          <span class="mono" data-rev style="--d:40ms">Base &amp; desplazamiento</span>
+          <h2 class="serif plate-statement" data-split>Operamos desde Los Álamos, <em class="italic">pero llegamos donde nos necesites.</em></h2>
+          <div class="plate-meta">
+            <span class="mono muted" data-rev style="--d:100ms">Biobío · Todo Chile · Exterior previa coordinación</span>
+            <a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20gustar%C3%ADa%20consultar%20disponibilidad%20y%20traslado%20para%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="mono link-ink" data-rev style="--d:160ms">Consultar disponibilidad</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BANDA: MANIFIESTO EN 3 COLUMNAS ========== -->
+    <section class="band band-tint" id="nosotros">
+      <div class="wrap">
+        <div class="stmt-head">
+          <h2 class="serif" data-split>Tres principios de <em>trabajo</em></h2>
+          <span class="mono muted" data-rev style="--d:80ms">Rebel Studio · Los Álamos</span>
+        </div>
+        <div class="three-col">
+          <div class="col-block" data-rev style="--d:60ms">
+            <h3>Cercanía sin invadir</h3>
+            <p data-split>Acompañamos cada proyecto con calma para que todo fluya natural frente a la cámara, sin poses forzadas ni ruido innecesario.</p>
+          </div>
+          <div class="col-block" data-rev style="--d:140ms">
+            <h3>Criterio cinematográfico</h3>
+            <p data-split>Cada encuadre, color y corte busca sostener una historia real, más allá de la tendencia pasajera de una semana.</p>
+          </div>
+          <div class="col-block" data-rev style="--d:220ms">
+            <h3>Flexibilidad para viajar</h3>
+            <p data-split>Nuestra base está en la Región del Biobío, y agendando con anticipación cubrimos proyectos a lo largo de Chile o fuera del país.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BANDA: TABLA DE PLANES Y CONDICIONES ========== -->
+    <section class="band band-paper" id="planes">
+      <div class="wrap">
+        <div class="stmt-head">
+          <h2 class="serif" data-split>Planes &amp; <em>modalidades</em></h2>
+          <span class="mono" data-rev style="--d:80ms">Propuesta 2026 / 2027</span>
+        </div>
+
+        <!-- EDITAR: Reemplaza "A convenir" / "Consultar" por tus tarifas cuando quieras publicarlas -->
+        <div class="terms-table">
+          <div class="term-row" data-rev style="--d:40ms">
+            <span class="term-name" data-rev style="--d:80ms">Esencial</span>
+            <span class="term-desc" data-rev style="--d:110ms">Cobertura fotográfica puntual para eventos íntimos o retratos. Galería online colorizada.</span>
+            <span class="mono term-val" data-rev style="--d:140ms"><a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20interesa%20cotizar%20el%20Plan%20Esencial." target="_blank" rel="noopener noreferrer">A convenir</a></span>
+          </div>
+          <div class="term-row" data-rev style="--d:90ms">
+            <span class="term-name" data-rev style="--d:130ms">Cobertura Completa</span>
+            <span class="term-desc" data-rev style="--d:160ms">Jornada completa para matrimonios y grandes celebraciones, reunión previa y galería privada.</span>
+            <span class="mono term-val" data-rev style="--d:190ms"><a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20interesa%20cotizar%20el%20Plan%20Cobertura%20Completa." target="_blank" rel="noopener noreferrer">A convenir</a></span>
+          </div>
+          <div class="term-row" data-rev style="--d:140ms">
+            <span class="term-name" data-rev style="--d:180ms">Foto + Video</span>
+            <span class="term-desc" data-rev style="--d:210ms">Registro fotográfico completo, video resumen cinematográfico y pieza vertical para redes.</span>
+            <span class="mono term-val" data-rev style="--d:240ms"><a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20interesa%20cotizar%20el%20Plan%20Foto%20%2B%20Video." target="_blank" rel="noopener noreferrer">A convenir</a></span>
+          </div>
+          <div class="term-row" data-rev style="--d:190ms">
+            <span class="term-name" data-rev style="--d:230ms">Documental &amp; Marca</span>
+            <span class="term-desc" data-rev style="--d:260ms">Dirección, entrevistas, video corporativo, videoclips y piezas para instituciones o empresas.</span>
+            <span class="mono term-val" data-rev style="--d:290ms"><a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20interesa%20cotizar%20el%20Plan%20Documental%20y%20Marca." target="_blank" rel="noopener noreferrer">A convenir</a></span>
+          </div>
+          <div class="term-row" data-rev style="--d:240ms">
+            <span class="term-name" data-rev style="--d:280ms">Sesión Pre o Post Boda</span>
+            <span class="term-desc" data-rev style="--d:310ms">Adicional informal en locación a elección antes o después del matrimonio.</span>
+            <span class="mono term-val" data-rev style="--d:340ms"><a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20quiero%20consultar%20por%20una%20sesi%C3%B3n%20pre%20o%20post%20boda." target="_blank" rel="noopener noreferrer">Consultar</a></span>
+          </div>
+          <div class="term-row" data-rev style="--d:290ms">
+            <span class="term-name" data-rev style="--d:330ms">Talleres &amp; Educación</span>
+            <span class="term-desc" data-rev style="--d:360ms">Formación práctica en fotografía y video para personas o equipos creativos.</span>
+            <span class="mono term-val" data-rev style="--d:390ms"><a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20quiero%20consultar%20por%20talleres%20y%20educaci%C3%B3n." target="_blank" rel="noopener noreferrer">Consultar</a></span>
+          </div>
+          <div class="term-row" data-rev style="--d:340ms">
+            <span class="term-name" data-rev style="--d:380ms">Traslado fuera de Biobío</span>
+            <span class="term-desc" data-rev style="--d:410ms">Cobertura nacional e internacional mediante agenda anticipada y viáticos acordados.</span>
+            <span class="mono term-val" data-rev style="--d:440ms">Previa coord.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BANDA: FAQ NATIVO (<details>) ========== -->
+    <section class="band band-deep" id="faq">
+      <div class="wrap">
+        <div class="stmt-head">
+          <h2 class="serif" data-split>Preguntas <em>frecuentes</em></h2>
+          <span class="mono" data-rev style="--d:80ms">Antes de agendar</span>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary data-rev style="--d:40ms"><span>¿Podemos conversar antes de reservar?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p class="faq-body">Sí. Coordinamos una conversación previa sin compromiso para escuchar tu idea, resolver dudas sobre cobertura y definir qué formato calza mejor con tu evento o proyecto.</p>
+          </details>
+          <details>
+            <summary data-rev style="--d:90ms"><span>¿Cómo se reserva una fecha?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p class="faq-body">Una vez aprobada la propuesta por WhatsApp, acordamos el contrato y el abono correspondiente para bloquear la fecha en agenda [RELLENAR: porcentaje de reserva si deseas mostrarlo].</p>
+          </details>
+          <details>
+            <summary data-rev style="--d:140ms"><span>¿Viajan fuera de Los Álamos o de Chile?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p class="faq-body">Operamos desde Los Álamos, Región del Biobío, pero si agendas con anticipación nos trasladamos a cualquier punto de Chile o del extranjero previa coordinación.</p>
+          </details>
+          <details>
+            <summary data-rev style="--d:190ms"><span>¿Qué tipo de proyectos audiovisuales realizan?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p class="faq-body">Cobertura de eventos, documentales, fotografía de matrimonios, sesiones de retrato, talleres de fotografía y video, además de video corporativo, videoclips, producto y contenido para redes.</p>
+          </details>
+          <details>
+            <summary data-rev style="--d:240ms"><span>¿Cuál es el plazo de entrega?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p class="faq-body">Cada proyecto se revisa, coloriza y edita cuidadosamente. El plazo exacto queda definido por escrito en la cotización según el volumen de material.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== CIERRE Y FOOTER ========== -->
+  <footer class="footer" id="contacto">
+    <div class="wrap">
+      <div class="footer-cta">
+        <h2 class="serif" data-split>¿Tienes una historia que <em class="italic ice">contar?</em></h2>
+        <a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20gustar%C3%ADa%20cotizar%20un%20servicio%20audiovisual." target="_blank" rel="noopener noreferrer" class="btn-paper" data-rev style="--d:100ms">Escribir por WhatsApp</a>
+      </div>
+
+      <div class="footer-grid">
+        <div data-rev style="--d:60ms">
+          <img src="assets/logo-light.svg" width="768" height="288" alt="Rebel Studio" class="footer-logo">
+          <p class="footer-note">Productora audiovisual en Los Álamos, Región del Biobío, Chile. Foto, video y educación.</p>
+        </div>
+        <div class="footer-col" data-rev style="--d:120ms">
+          <h3 class="mono">Contacto</h3>
+          <a href="https://wa.me/56961817065?text=Hola%20Rebel%20Studio%2C%20me%20gustar%C3%ADa%20cotizar%20un%20servicio%20audiovisual." target="_blank" rel="noopener noreferrer" data-rev style="--d:150ms">+56 9 6181 7065</a>
+          <a href="https://www.instagram.com/rebel.studiochile/" target="_blank" rel="noopener noreferrer" data-rev style="--d:190ms">@rebel.studiochile</a>
+          <p data-rev style="--d:230ms">Los Álamos, Biobío, CL</p>
+        </div>
+        <div class="footer-col" data-rev style="--d:180ms">
+          <h3 class="mono">Información</h3>
+          <a href="privacidad.html" data-rev style="--d:210ms">Política de privacidad</a>
+          <a href="terminos.html" data-rev style="--d:250ms">Términos y condiciones</a>
+          <a href="https://www.instagram.com/rebel.studiochile/" target="_blank" rel="noopener noreferrer" data-rev style="--d:290ms">Portafolio en Instagram</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom mono">
+        <span data-rev style="--d:40ms">&copy; <span id="year"></span> Rebel Studio. Todos los derechos reservados.</span>
+        <a href="#inicio" data-rev style="--d:90ms">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Banner de cookies (bloquea analítica hasta aceptar) -->
+  <div class="cookie-bar" id="cookie-bar" role="dialog" aria-label="Preferencias de cookies">
+    <div class="cookie-inner">
+      <p class="cookie-text">Usamos cookies opcionales únicamente si aceptas, para medir visitas de forma agregada. <a href="privacidad.html">Ver privacidad</a>.</p>
+      <div class="cookie-actions">
+        <button type="button" class="cookie-btn" id="cookie-reject">Rechazar</button>
+        <button type="button" class="cookie-btn primary" id="cookie-accept">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const dprCap = () => Math.min(window.devicePixelRatio || 1, 2);
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+      /* 1. Año dinámico y tamaño de wordmark por cantidad de caracteres */
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const wordmark = document.getElementById('hero-wordmark');
+      if (wordmark) {
+        const chars = (wordmark.textContent || '').trim().length || 12;
+        wordmark.style.setProperty('--chars', chars);
+      }
+
+      /* 2. División por palabras (stagger 38ms) para [data-split] */
+      function splitWords(el) {
+        const nodes = Array.from(el.childNodes);
+        let idx = 0;
+        const frag = document.createDocumentFragment();
+        function walk(node, target) {
+          if (node.nodeType === 3) {
+            const parts = node.textContent.split(/(\s+)/);
+            parts.forEach((p) => {
+              if (!p) return;
+              if (/^\s+$/.test(p)) {
+                target.appendChild(document.createTextNode(p));
+              } else {
+                const clip = document.createElement('span');
+                clip.className = 'w-clip';
+                const inner = document.createElement('span');
+                inner.className = 'w-in';
+                inner.style.setProperty('--wd', `${idx * 38}ms`);
+                inner.textContent = p;
+                idx++;
+                clip.appendChild(inner);
+                target.appendChild(clip);
+              }
+            });
+          } else if (node.nodeType === 1) {
+            const clone = node.cloneNode(false);
+            Array.from(node.childNodes).forEach((child) => walk(child, clone));
+            target.appendChild(clone);
+          }
+        }
+        nodes.forEach((n) => walk(n, frag));
+        el.innerHTML = '';
+        el.appendChild(frag);
+      }
+      document.querySelectorAll('[data-split]').forEach(splitWords);
+
+      /* 3. Un solo IntersectionObserver (threshold 0.12) */
+      const revealEls = Array.from(document.querySelectorAll('[data-rev], [data-split]'));
+      if (reduced) {
+        revealEls.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => io.observe(el));
+      }
+
+      /* 4. Menú móvil */
+      const drawer = document.getElementById('mobile-drawer');
+      const openBtn = document.getElementById('menu-open');
+      const closeBtn = document.getElementById('menu-close');
+      function setDrawer(open) {
+        drawer.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        openBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      openBtn.addEventListener('click', () => setDrawer(true));
+      closeBtn.addEventListener('click', () => setDrawer(false));
+      drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false);
+      });
+
+      /* 5. Helper de tamaño para canvas */
+      function fitCanvas(canvas) {
+        const r = canvas.getBoundingClientRect();
+        const dpr = dprCap();
+        const w = Math.max(1, Math.round(r.width * dpr));
+        const h = Math.max(1, Math.round(r.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        return { ctx: canvas.getContext('2d'), w, h, dpr };
+      }
+
+      /* 6. Hero canvas: 46 líneas de contorno, cada novena en #B9E5F3 */
+      const heroCanvas = document.getElementById('hero-canvas');
+      function drawHero(t) {
+        const { ctx, w, h, dpr } = fitCanvas(heroCanvas);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const rw = w / dpr;
+        const rh = h / dpr;
+        ctx.clearRect(0, 0, rw, rh);
+        const count = 46;
+        const stepX = Math.max(14, rw / 58);
+        for (let i = 0; i < count; i++) {
+          const isIce = (i + 1) % 9 === 0;
+          const baseY = (i / (count - 1)) * (rh + 60) - 30;
+          ctx.beginPath();
+          ctx.strokeStyle = isIce ? 'rgba(185, 229, 243, 0.34)' : 'rgba(245, 245, 242, 0.075)';
+          ctx.lineWidth = isIce ? 1.15 : 0.8;
+          for (let x = 0; x <= rw + stepX; x += stepX) {
+            const nx = x / Math.max(1, rw);
+            const y = baseY
+              + Math.sin(nx * 5.2 + i * 0.24 + t * 0.45) * 14
+              + Math.sin(nx * 2.1 - i * 0.17 + t * 0.21) * 10;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      /* 7. Cinco placas del riel horizontal (geometría polar determinista por índice) */
+      const plateCanvases = Array.from(document.querySelectorAll('.plate-canvas-item'));
+      function drawPlateItem(canvas, t) {
+        const seed = Number(canvas.dataset.seed || 0);
+        const { ctx, w, h, dpr } = fitCanvas(canvas);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const rw = w / dpr;
+        const rh = h / dpr;
+        ctx.clearRect(0, 0, rw, rh);
+
+        const cx = rw * 0.5;
+        const cy = rh * 0.54;
+        const rx = rw * (0.28 + (seed % 3) * 0.028);
+        const ry = rh * (0.31 - (seed % 2) * 0.02);
+        const k2 = 0.19 + seed * 0.026;
+        const k4 = 0.095 + (seed % 3) * 0.022;
+
+        // Línea de eje óptico en hielo (#B9E5F3)
+        ctx.beginPath();
+        ctx.strokeStyle = '#B9E5F3';
+        ctx.lineWidth = 1.4;
+        ctx.moveTo(cx, rh * 0.06);
+        ctx.lineTo(cx, cy - ry * 0.42);
+        ctx.stroke();
+
+        // Contorno lobulado polar con términos cos(2a) y cos(4a)
+        ctx.beginPath();
+        const segs = 120;
+        for (let s = 0; s <= segs; s++) {
+          const a = (s / segs) * Math.PI * 2;
+          const mod = 1 + k2 * Math.cos(2 * a) + k4 * Math.cos(4 * a + seed * 0.4);
+          const x = cx + Math.sin(a) * rx * mod;
+          const y = cy + Math.cos(a) * ry * mod;
+          if (s === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = '#C9C3B9';
+        ctx.fill();
+        ctx.strokeStyle = '#090B0C';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        // Dos trazos espejados que derivan suavemente con seno
+        const drift = Math.sin(t * 0.8 + seed * 1.1) * 3.5;
+        [-1, 1].forEach((side) => {
+          ctx.beginPath();
+          ctx.strokeStyle = '#090B0C';
+          ctx.lineWidth = 1.1;
+          const ox = cx + side * (rx * (0.42 + seed * 0.015));
+          const oy = cy + drift * side;
+          const span = ry * (0.28 + (seed % 2) * 0.04);
+          ctx.moveTo(ox - side * 5, oy - span);
+          ctx.bezierCurveTo(
+            ox + side * 12, oy - span * 0.45,
+            ox - side * 12, oy + span * 0.45,
+            ox + side * 5, oy + span
+          );
+          ctx.stroke();
+        });
+      }
+
+      /* 8. Diagrama de proceso redibujado por paso (4 figuras distintas) */
+      const processCanvas = document.getElementById('process-canvas');
+      const diagramIndexEl = document.getElementById('diagram-index');
+      const diagramLabelEl = document.getElementById('diagram-label');
+      const stepEls = Array.from(document.querySelectorAll('.p-step'));
+      const stepLabels = ['ESCUCHA', 'BÚSQUEDA', 'CURADURÍA', 'ENTREGA'];
+      let currentStep = reduced ? 3 : 0;
+
+      function applyStepDOM(idx) {
+        diagramIndexEl.textContent = String(idx + 1).padStart(2, '0');
+        diagramLabelEl.textContent = stepLabels[idx];
+        stepEls.forEach((el, i) => el.classList.toggle('is-lit', i <= idx));
+      }
+      applyStepDOM(currentStep);
+
+      function drawProcessDiagram(idx, t) {
+        const { ctx, w, h, dpr } = fitCanvas(processCanvas);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const rw = w / dpr;
+        const rh = h / dpr;
+        ctx.clearRect(0, 0, rw, rh);
+        const cx = rw * 0.5;
+        const cy = rh * 0.5;
+        const size = Math.min(rw, rh);
+
+        if (idx === 0) {
+          // 6 anillos concéntricos pulsantes
+          for (let i = 1; i <= 6; i++) {
+            const pulse = Math.sin(t * 1.4 - i * 0.65) * 4.5;
+            const r = Math.max(8, (size * 0.068) * i + pulse);
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = i === 3 ? '#B9E5F3' : 'rgba(245, 245, 242, 0.28)';
+            ctx.lineWidth = i === 3 ? 1.4 : 1;
+            ctx.stroke();
+          }
+        } else if (idx === 1) {
+          // Espiral de filotaxis de 38 puntos, uno encendido en hielo ciclando
+          const total = 38;
+          const lit = Math.floor((t * 2.2) % total);
+          for (let q = 0; q < total; q++) {
+            const ang = q * 2.399;
+            const rad = Math.sqrt(q / total) * (size * 0.39);
+            const x = cx + Math.cos(ang) * rad;
+            const y = cy + Math.sin(ang) * rad;
+            const isLit = q === lit;
+            ctx.beginPath();
+            ctx.arc(x, y, isLit ? 5.2 : 2.3, 0, Math.PI * 2);
+            ctx.fillStyle = isLit ? '#B9E5F3' : 'rgba(245, 245, 242, 0.38)';
+            ctx.fill();
+          }
+        } else if (idx === 2) {
+          // Cuadrícula 5x5 con cada celda tachada salvo una en hielo
+          const n = 5;
+          const pad = size * 0.14;
+          const cell = (size - pad * 2) / n;
+          const keep = 12;
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              const id = r * n + c;
+              const x = pad + c * cell;
+              const y = pad + r * cell;
+              ctx.strokeStyle = id === keep ? '#B9E5F3' : 'rgba(245, 245, 242, 0.2)';
+              ctx.lineWidth = id === keep ? 1.6 : 0.85;
+              ctx.strokeRect(x, y, cell, cell);
+              if (id === keep) {
+                ctx.fillStyle = 'rgba(185, 229, 243, 0.12)';
+                ctx.fillRect(x, y, cell, cell);
+              } else {
+                ctx.beginPath();
+                ctx.moveTo(x + 6, y + 6);
+                ctx.lineTo(x + cell - 6, y + cell - 6);
+                ctx.strokeStyle = 'rgba(245, 245, 242, 0.26)';
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          }
+        } else {
+          // Cuadrado sereno final con punto central pulsante en hielo
+          const side = size * 0.56;
+          const x = cx - side / 2;
+          const y = cy - side / 2;
+          ctx.strokeStyle = 'rgba(245, 245, 242, 0.55)';
+          ctx.lineWidth = 1.1;
+          ctx.strokeRect(x, y, side, side);
+          const pr = 5 + Math.sin(t * 1.8) * 1.8;
+          ctx.beginPath();
+          ctx.arc(cx, cy, pr, 0, Math.PI * 2);
+          ctx.fillStyle = '#B9E5F3';
+          ctx.fill();
+        }
+      }
+
+      /* 9. Placa parallax: 26 líneas de contorno, cada sexta en sage (#B8C0BC) */
+      const plateCanvas = document.getElementById('plate-canvas');
+      function drawClosingPlate(t) {
+        const { ctx, w, h, dpr } = fitCanvas(plateCanvas);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const rw = w / dpr;
+        const rh = h / dpr;
+        ctx.clearRect(0, 0, rw, rh);
+        const count = 26;
+        const stepX = Math.max(16, rw / 50);
+        for (let i = 0; i < count; i++) {
+          const isSage = (i + 1) % 6 === 0;
+          const baseY = (i / (count - 1)) * (rh + 40) - 20;
+          ctx.beginPath();
+          ctx.strokeStyle = isSage ? '#B8C0BC' : 'rgba(9, 11, 12, 0.1)';
+          ctx.lineWidth = isSage ? 1.2 : 0.75;
+          for (let x = 0; x <= rw + stepX; x += stepX) {
+            const nx = x / Math.max(1, rw);
+            const y = baseY + Math.sin(nx * 4.4 + i * 0.35 + t * 0.25) * 16;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      /* 10. Único scroll handler con requestAnimationFrame y flag de reentrada */
+      const stageHero = document.querySelector('[data-stage="hero"]');
+      const stageRail = document.querySelector('[data-stage="rail"]');
+      const stageProcess = document.querySelector('[data-stage="process"]');
+      const stagePlate = document.querySelector('[data-stage="plate"]');
+      const railTrack = document.getElementById('rail-track');
+      let railMax = 0;
+
+      function measureRail() {
+        railMax = Math.max(0, railTrack.scrollWidth - window.innerWidth);
+        root.style.setProperty('--rail-max', `${railMax}px`);
+      }
+
+      function stageProgress(el) {
+        const rect = el.getBoundingClientRect();
+        const span = Math.max(1, rect.height - window.innerHeight);
+        return clamp(-rect.top / span, 0, 1);
+      }
+
+      let ticking = false;
+      function syncScroll() {
+        ticking = false;
+        if (reduced) return;
+
+        // Stage 1: Hero en 4 variables independientes
+        const ph = stageProgress(stageHero);
+        root.style.setProperty('--hero-y', `${(-70 * ph).toFixed(2)}px`);
+        root.style.setProperty('--hero-scale', (1 - 0.18 * ph).toFixed(4));
+        root.style.setProperty('--hero-alpha', (1 - Math.min(1, ph * 1.15)).toFixed(4));
+        root.style.setProperty('--hero-vig', (0.24 + 0.72 * ph).toFixed(4));
+
+        // Stage 2: Riel horizontal
+        const pr = stageProgress(stageRail);
+        root.style.setProperty('--rail-p', pr.toFixed(4));
+
+        // Stage 3: Proceso (solo toca DOM/diagrama cuando cambia el ÍNDICE)
+        const pp = stageProgress(stageProcess);
+        const stepIdx = Math.min(3, Math.floor(pp * 4));
+        if (stepIdx !== currentStep) {
+          currentStep = stepIdx;
+          applyStepDOM(currentStep);
+        }
+
+        // Stage 4: Parallax plate
+        const pl = stageProgress(stagePlate);
+        root.style.setProperty('--plate-y', `${(-3 + 6 * pl).toFixed(3)}%`);
+        root.style.setProperty('--plate-scale', (1.06 - 0.03 * pl).toFixed(4));
+      }
+
+      function requestSync() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(syncScroll);
+        }
+      }
+
+      measureRail();
+      syncScroll();
+      window.addEventListener('scroll', requestSync, { passive: true });
+      window.addEventListener('resize', () => {
+        measureRail();
+        requestSync();
+        if (reduced) renderAll(0);
+      });
+
+      function renderAll(t) {
+        drawHero(t);
+        plateCanvases.forEach((c) => drawPlateItem(c, t));
+        drawProcessDiagram(currentStep, t);
+        drawClosingPlate(t);
+      }
+
+      if (reduced) {
+        renderAll(0);
+      } else {
+        const start = performance.now();
+        function loop(now) {
+          if (!document.hidden) {
+            renderAll((now - start) * 0.001);
+          }
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      }
+
+      /* 11. Cookies y carga condicional de analítica */
+      const cookieBar = document.getElementById('cookie-bar');
+      function readChoice() {
+        try { return localStorage.getItem('rebel_cookies'); } catch { return null; }
+      }
+      function writeChoice(val) {
+        try { localStorage.setItem('rebel_cookies', val); } catch { /* sin almacenamiento */ }
+      }
+      function cargarAnalitica() {
+        // [RELLENAR: Pega aquí tu etiqueta GA4 o Plausible cuando quieras medir visitas]
+      }
+      const saved = readChoice();
+      if (saved === 'accepted') {
+        cargarAnalitica();
+      } else if (!saved) {
+        cookieBar.classList.add('show');
+      }
+      document.getElementById('cookie-accept').addEventListener('click', () => {
+        writeChoice('accepted');
+        cookieBar.classList.remove('show');
+        cargarAnalitica();
+      });
+      document.getElementById('cookie-reject').addEventListener('click', () => {
+        writeChoice('rejected');
+        cookieBar.classList.remove('show');
+      });
+    })();
+  </script>
+</body>
+</html>

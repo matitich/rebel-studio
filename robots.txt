@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: [RELLENAR: https://tudominio.cl/sitemap.xml]
