@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090B0C">
   <title>404 — Rebel Studio</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +15,9 @@
     .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #B9E5F3; }
     h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2.8rem, 8vw, 5.2rem); letter-spacing: -.04em; line-height: .95; margin: 14px 0 18px; }
     p { color: rgba(245,245,242,.68); max-width: 44ch; margin: 0 auto 28px; }
+    .actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #B9E5F3; color: #090B0C; text-decoration: none; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+    a.alt { background: transparent; color: #F5F5F2; border: 1px solid rgba(245,245,242,.22); }
   </style>
 </head>
 <body>
@@ -22,7 +25,10 @@
     <span class="mono">Error 404</span>
     <h1>Esta toma <em>no existe</em></h1>
     <p>La ruta que buscas fue movida o no está disponible.</p>
-    <a href="index.html">Volver al inicio</a>
+    <div class="actions">
+      <a href="index.html">Volver al inicio</a>
+      <a href="tienda.html" class="alt">Tienda &amp; Masterclass</a>
+    </div>
   </main>
 </body>
 </html>
